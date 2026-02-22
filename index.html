@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="ky">
+<head>
+    <meta charset="UTF-8">
+    <title>Жаш жана Сан Текшерүү</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            padding: 30px;
+            color: #e6c8a0;
+            background-color: rgb(114, 67, 67);
+        }
+
+        h1 {
+            font-size: 32px;
+        }
+
+        input {
+            padding: 8px;
+            font-size: 16px;
+            border-radius: 6px;
+            border: 1px solid #ccc;
+        }
+
+        button {
+            padding: 8px 14px;
+            font-size: 16px;
+            background-color: #e6c8a0;
+            border: none;
+            border-radius: 6px;
+            cursor: pointer;
+        }
+
+        button:hover {
+            background-color: #d9b78f;
+        }
+
+        .result {
+            margin-top: 10px;
+            font-weight: bold;
+        }
+
+        .section {
+            margin-bottom: 40px;
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Жаш стадиясы -->
+    <div class="section">
+        <h1>Жаш курагын аныктоо</h1>
+        <input type="number" id="ageInput" placeholder="Жашты киргиз">
+        <button onclick="checkLifeStage()">Текшер</button>
+        <div class="result" id="ageResult"></div>
+    </div>
+
+    <!-- Жуп же так сан -->
+    <div class="section">
+        <h1>Жуп же так сан</h1>
+        <input type="number" id="numberInput" placeholder="Санды киргиз">
+        <button onclick="checkEven()">Текшер</button>
+        <div class="result" id="numberResult"></div>
+    </div>
+
+<script>
+    function checkLifeStage() {
+        let age = Number(document.getElementById("ageInput").value);
+        let result = "";
+
+        if (age >= 0 && age <= 6) {
+            result = "Бала";
+        } else if (age >= 7 && age <= 17) {
+            result = "Өспүрүм";
+        } else if (age >= 18 && age <= 59) {
+            result = "Чоң адам";
+        } else if (age >= 60) {
+            result = "Карылар";
+        } else {
+            result = "Туура жаш киргизиңиз";
+        }
+
+        document.getElementById("ageResult").innerText = result;
+    }
+
+    function checkEven() {
+        let number = Number(document.getElementById("numberInput").value);
+        let result = "";
+
+        if (number % 2 === 0) {
+            result = "Жуп сан";
+        } else {
+            result = "Так сан";
+        }
+
+        document.getElementById("numberResult").innerText = result;
+    }
+</script>
+
+</body>
+</html>
